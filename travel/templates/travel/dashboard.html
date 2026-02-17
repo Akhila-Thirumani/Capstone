@@ -1,0 +1,18 @@
+<h2>Welcome {{ request.user.username }}</h2>
+<a href="/logout/">Logout</a>
+
+<h3>Create Itinerary</h3>
+<form method="POST">
+    {% csrf_token %}
+    <input type="text" name="destination" placeholder="Destination" required><br>
+    <input type="number" name="duration" placeholder="Days" required><br>
+    <input type="text" name="preferences" placeholder="Preferences" required><br>
+    <button type="submit">Generate</button>
+</form>
+
+<h3>Your Plans</h3>
+
+{% for i in itineraries %}
+    <h4>{{ i.destination }} - {{ i.duration }} Days</h4>
+    <pre>{{ i.generated_plan }}</pre>
+{% endfor %}
